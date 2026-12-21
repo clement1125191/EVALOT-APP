@@ -42,14 +42,12 @@ The current API runs a polling correction worker and retains some uploads on dis
 | APP_PUBLIC_URL | https://your-project.vercel.app |
 | APP_ORIGINS | https://your-project.vercel.app |
 | UPLOAD_STORAGE_ROOT | /var/data/evalot/uploads |
-| GEMINI_API_KEY | Optional provider secret for existing Gemini adapter |
-| GEMINI_MODEL | Your provider-supported enabled model ID |
-| OPENAI_API_KEY / OPENAI_MODEL / OPENAI_VISION_MODEL | Alternative existing adapter; choose enabled model IDs |
+| OPENAI_API_KEY / OPENAI_MODEL / OPENAI_VISION_MODEL | Backend OpenAI key and enabled model IDs for preparation and vision |
 | RESEND_API_KEY / EMAIL_FROM | Recovery email key and verified sender |
 | GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET | Optional Google OAuth credentials |
 | GOOGLE_REDIRECT_URI | https://your-project.vercel.app/api/auth/google/callback |
 
-Render supplies PORT. Leave OPENCV_PYTHON unset on this Node-only host unless you explicitly install the Python scan dependencies; camera capture does not need it. If a Gemini key is present, the current server prefers Gemini over the alternative provider. Missing AI keys allow saved captures/manual review but disable AI correction. Do not copy local .env to GitHub.
+Render supplies PORT. Leave OPENCV_PYTHON unset on this Node-only host unless you explicitly install the Python scan dependencies; camera capture does not need it. OpenAI is the configured AI provider. Missing AI keys allow saved captures/manual review but disable AI correction. Do not copy local .env to GitHub.
 
 9. Visit https://YOUR-API.onrender.com/api/health. Expect a JSON status of ok after migrations. Database errors usually mean an incorrect URL, region/network issue or pending migrations. Hosted external databases may require the provider's TLS connection parameters; do not disable certificate verification globally.
 10. Check service logs for successful startup. Files for the correction hub and library are currently stored in database tables; legacy assessment/script originals use the persistent disk. Back up both PostgreSQL and the disk. This GitHub push contains code, not those records.
