@@ -1,0 +1,3 @@
+import {it,expect} from 'vitest';
+import {schoolReportCsv} from './SchoolReports';
+it('exports only shared marksheets and protects spreadsheet cells',()=>{const reports=[{requestId:'r',roomId:'c',className:'S2',institutionName:'School',term:'Term 1',shareId:'s',educator:'Teacher',publicationId:'p',version:1,subject:'Biology',name:'CAT',rows:[{name:'=Student',registration:'R1',marks:15,maximum:20}]},{requestId:'r2',roomId:'c2',className:'S3',institutionName:'School',term:'Term 1',shareId:null,educator:null,publicationId:null,version:null,subject:null,name:null,rows:[]}];const csv=schoolReportCsv(reports);expect(csv).toContain("'=Student");expect(csv).toContain('Biology');expect(csv).not.toContain('"S3"');});
