@@ -1,5 +1,6 @@
 import {adminTeamRouter} from './admin-team.js';
 import {lessonPlansRouter} from './lesson-plans.js';
+import {organizationsRouter} from './organizations.js';
 import {manualPaymentsRouter} from './manual-payments.js';
 import type {HeaderExtractor} from './header-photo.js';
 import {resourcesRouter,publicContentRouter} from './resources.js';
@@ -65,6 +66,7 @@ export function createApp(db: Store, teacherId: string | null = null, options: {
   app.use('/api',libraryRouter(db));
   app.use('/api',materialLibraryRouter(db));
   app.use('/api',teachingRouter(db));
+  app.use('/api',organizationsRouter(db));
   app.use('/api',lessonPlansRouter(db));
   app.use('/api',educatorSettingsRouter(db));
   app.use('/api',billingPolicyRouter(db));
