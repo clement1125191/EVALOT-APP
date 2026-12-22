@@ -1,0 +1,6 @@
+const sources=[
+ {title:'NESA assessment standards',description:'Browse assessment standards and guidelines. Check the subject, level, term and school year before use.',url:'https://www.nesa.gov.rw/1/resources'},
+ {title:'RTB TVET curricula',description:'Find published TVET curricula by sector, trade and level.',url:'https://curricula.rtb.gov.rw/'},
+ {title:'RTB publications',description:'Browse Rwanda TVET Board publications and training resources.',url:'https://www.rtb.gov.rw/publications'},
+];
+export function OfficialSources(){return <section className="panel"><h3>Find official education guidance</h3><p>Open an official source, choose the document that applies to your class, then download and add it below. Review its extracted text and activate it before using it for a paper.</p><div className="guideline-list">{sources.map(source=><article key={source.url}><div><strong>{source.title}</strong><p>{source.description}</p></div><a href={source.url} target="_blank" rel="noopener noreferrer">Open official website ↗</a></article>)}</div><p className="hint">These are links to source websites, not automatic updates. Verify that the document is current and applicable; an issuing authority’s name alone does not establish compliance.</p></section>;}
