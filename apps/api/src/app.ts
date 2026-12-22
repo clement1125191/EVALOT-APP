@@ -1,6 +1,7 @@
 import {adminTeamRouter} from './admin-team.js';
 import {lessonPlansRouter} from './lesson-plans.js';
 import {organizationsRouter} from './organizations.js';
+import {classMarksRouter} from './class-marks.js';
 import {manualPaymentsRouter} from './manual-payments.js';
 import type {HeaderExtractor} from './header-photo.js';
 import {resourcesRouter,publicContentRouter} from './resources.js';
@@ -28,7 +29,7 @@ import {guidelinesRouter} from './guidelines.js';
 import {libraryRouter} from './library.js';
 import { Authentication } from './auth.js';
 import type {AccessOptions} from './account-access.js';
-export function createApp(db: Store, teacherId: string | null = null, options: {storageRoot?: string;allowedOrigins?:string[];secureCookies?:boolean;auth?:AccessOptions;preparation?:PreparationOptions;correction?:CorrectionOptions;extractHeader?:HeaderExtractor} = {}) {
+export function createApp(db: Store, teacherId: string | null = null, options: {storageRoot?: string;allowedOrigins?:string[];secureCookies?:boolean;auth?:AccessOptions;preparation?:PreparationOptions;correction?:CorrectionOptions;extractHeader?:HeaderExtractor;sendClassInvitation?:(email:string)=>Promise<void>} = {}) {
   if (teacherId) z.string().uuid().parse(teacherId);
   const app = express(); const service = new Assessments(db);
   const uploads = new Uploads(db, new PrivateStorage(options.storageRoot ?? fileURLToPath(new URL('../../../.data/uploads/', import.meta.url))));
@@ -67,6 +68,7 @@ export function createApp(db: Store, teacherId: string | null = null, options: {
   app.use('/api',materialLibraryRouter(db));
   app.use('/api',teachingRouter(db));
   app.use('/api',organizationsRouter(db));
+  app.use('/api',classMarksRouter(db,options.sendClassInvitation));
   app.use('/api',lessonPlansRouter(db));
   app.use('/api',educatorSettingsRouter(db));
   app.use('/api',billingPolicyRouter(db));

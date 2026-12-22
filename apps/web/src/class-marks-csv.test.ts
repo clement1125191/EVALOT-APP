@@ -1,0 +1,3 @@
+import {it,expect} from 'vitest';
+import {classMarksCsv,groupClassMarks} from './class-marks-csv';
+it('flags conflicting identities and escapes spreadsheet formulas',()=>{const shares=[{id:'a',subject:'English',name:'CAT',educator:'Teacher',version:1,rows:[{registration:'R1',name:'=Malicious',marks:10,maximum:20},{registration:'',name:'No number',marks:3,maximum:5}]},{id:'b',subject:'Math',name:'CAT',educator:'Teacher',version:1,rows:[{registration:'r1',name:'Different name',marks:7,maximum:10}]}];const rows=groupClassMarks(shares),csv=classMarksCsv(shares);expect(rows.size).toBe(2);expect(csv).toContain('Name mismatch');expect(csv).toContain('Missing registration');expect(csv).toContain("'=Malicious");expect(csv).not.toContain('"=Malicious');});
