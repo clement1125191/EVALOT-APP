@@ -4,7 +4,7 @@ import {z} from 'zod';
 export interface BillingPolicy {trialDays:number;trialAllowance:number|null;rates:{upTo:number|null;rwf:number}[];checkoutEnabled:false;billingActive:false;}
 export function billingPolicy(env:Record<string,string|undefined>=process.env):BillingPolicy{
  const amount=(key:string,fallback:number)=>env[key]===undefined?fallback:z.coerce.number().int().min(0).max(1000000).parse(env[key]);
- return {trialDays:45,trialAllowance:env.BILLING_TRIAL_PAPERS?.trim()?amount('BILLING_TRIAL_PAPERS',0):null,rates:[{upTo:45,rwf:amount('BILLING_RATE_SMALL_RWF',30)},{upTo:100,rwf:amount('BILLING_RATE_MEDIUM_RWF',25)},{upTo:null,rwf:amount('BILLING_RATE_LARGE_RWF',20)}],checkoutEnabled:false,billingActive:false};
+ return {trialDays:45,trialAllowance:env.BILLING_TRIAL_PAPERS?.trim()?amount('BILLING_TRIAL_PAPERS',0):null,rates:[{upTo:44,rwf:amount('BILLING_RATE_SMALL_RWF',25)},{upTo:100,rwf:amount('BILLING_RATE_MEDIUM_RWF',21)},{upTo:null,rwf:amount('BILLING_RATE_LARGE_RWF',21)}],checkoutEnabled:false,billingActive:false};
 }
 export function estimateProcessing(policy:BillingPolicy,papers:number,freeRemaining:number){
  z.number().int().min(1).max(500).parse(papers);z.number().int().min(0).max(1000000).parse(freeRemaining);
